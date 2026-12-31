@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XAML Editor · MainWindow.xaml</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- order matters -->
+    <script defer src="js/defaults.js"></script>
+    <script defer src="js/toolbox.js"></script>
+    <script defer src="js/preview.js"></script>
+    <script defer src="js/xaml.js"></script>
+    <script defer src="js/properties.js"></script>
+    <script defer src="js/design.js"></script>
+    <script defer src="js/import.js"></script>
+    <script defer src="js/designer.js"></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="#b5a1ff" d="M1 22l15-8 15 8-15 8z"/>
+                <path fill="#8969f9" d="M1 16l15-8 15 8-15 8z"/>
+                <path fill="#6038df" d="M1 10l15-8 15 8-15 8z"/>
+            </svg>
+            XAML Editor
+        </h1>
+        <div class="file">
+            <svg viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h4"/></svg>
+            <span id="spnFile">MainWindow.xaml</span>
+        </div>
+        <label class="classField" title="Use the x:Class from your Visual Studio file, including its namespace.">
+            x:Class
+            <input id="txtClass" autocomplete="off" spellcheck="false" placeholder="Project.MainWindow">
+        </label>
+        <button id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">
+            <svg viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-2M9 5l-5 5 5 5" transform="translate(0 -2)"/></svg>
+        </button>
+        <button id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo">
+            <svg viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 0 0 0 12h2M15 5l5 5-5 5" transform="translate(0 -2)"/></svg>
+        </button>
+        <button id="btnCenter" title="Center selection" aria-label="Center selection">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>
+            <span>Center</span>
+        </button>
+        <button id="btnCopy" title="Copy XAML" aria-label="Copy XAML">
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+            <span>Copy XAML</span>
+        </button>
+    </header>
+    <main>
+        <aside id="secToolbox">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+                Toolbox
+                <button class="mobile" aria-label="Close toolbox">×</button>
+            </h2>
+            <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+                <input id="txtToolSearch" type="search" aria-label="Search toolbox" placeholder="Search toolbox">
+            </label>
+            <div id="divTools"></div>
+            <details id="detOutline" open>
+                <summary>Document Outline</summary>
+                <div id="divTree"></div>
+            </details>
+        </aside>
+
+        <section class="center">
+            <nav aria-label="Selection">
+                <button id="btnToolbox" class="mobile">Toolbox</button>
+                <div id="divPath"></div>
+                <button id="btnDuplicate" title="Duplicate (Ctrl+D)" aria-label="Duplicate">
+                    <svg viewBox="0 0 24 24"><path d="M16 5V3H3v13h2M7 7h14v14H7zM10 14h8m-4-4v8"/></svg>
+                </button>
+                <button id="btnDelete" title="Delete (Del)" aria-label="Delete">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></svg>
+                </button>
+                <button id="btnZoom" title="Fit window" aria-label="Fit window">
+                    <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 8h10v8H7z"/></svg>
+                    <span id="spnZoom">Fit</span>
+                </button>
+                <button id="btnProperties" class="mobile">Properties</button>
+            </nav>
+            <div id="divStage">
+                <div id="divSpace">
+                    <div id="divWindow">
+                        <div id="divTitleBar" class="titleBar" title="Select the window">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2m3 0h.2"/></svg>
+                            <span id="spnTitle">MainWindow</span>
+                            <svg class="windowButtons" viewBox="0 0 100 16"><path d="M1 8h10M45 3h10v10H45zM89 3l10 10M89 13L99 3"/></svg>
+                        </div>
+                        <div id="divSurface">
+                            <div id="divContent"></div>
+                            <div id="divGuideX" class="guide"><span></span></div>
+                            <div id="divGuideY" class="guide"><span></span></div>
+                            <div id="divSelection" hidden>
+                                <i data-corner="topLeft"></i>
+                                <i data-corner="topRight"></i>
+                                <i data-corner="bottomLeft"></i>
+                                <i data-corner="bottomRight"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p id="pMessage" role="status"></p>
+            <section id="secCode">
+                <h2>
+                    <svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                    XAML
+                    <span class="live" id="spnStatus">Live</span>
+                    <input type="file" id="txtFile" hidden accept=".xaml,.xml,text/xml,application/xml">
+                    <button id="btnOpen" title="Open a local .xaml or .xml file">
+                        <svg viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open
+                    </button>
+                    <button id="btnRevert" disabled title="Discard unapplied changes">Revert</button>
+                    <button id="btnApply" disabled title="Update the designer (Ctrl+Enter)">Apply XAML</button>
+                    <button id="btnExpand" aria-label="Expand editor" title="Expand editor">
+                        <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                    </button>
+                    <button id="btnCollapse" aria-label="Collapse XAML" title="Collapse XAML">
+                        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                </h2>
+                <p id="pCodeError" role="alert" hidden></p>
+                <div class="code">
+                    <pre id="preLineNumbers" aria-hidden="true"></pre>
+                    <div class="editor">
+                        <pre id="preXaml" aria-hidden="true"></pre>
+                        <textarea id="txtXaml" aria-label="XAML code" spellcheck="false" wrap="off"
+                            autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <aside id="secProperties">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+                <button id="btnPageProperties" aria-pressed="true" title="Edit WPF properties">Properties</button>
+                <button id="btnPageDesign" aria-pressed="false" title="Design shape, colors and states">Design</button>
+                <button id="btnSort" title="Sort alphabetically">A–Z</button>
+                <button class="mobile" aria-label="Close properties">×</button>
+            </h2>
+            <div id="divType"></div>
+            <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+                <input id="txtPropertySearch" type="search" aria-label="Search properties" placeholder="Search properties">
+            </label>
+            <div id="divFields"></div>
+            <div id="divDesign"></div>
+            <div id="divLegend">Select a filled square to reset a property.</div>
+        </aside>
+    </main>
+    <div id="divDragHint" hidden></div>
+</body>
+</html>
